@@ -705,7 +705,9 @@ document.documentElement.classList.add('js');
     if (late < start - 0.2 * (start - end)) {
       if (r.top > late) n = 0;
       else {
-        var perStep = Math.max(40, (r.height + late) * 0.9 / 3);
+        var last = mks[mks.length - 1], dot = last.firstElementChild || last;
+        var endTop = Math.max(80, vh * 0.1) - (dot.getBoundingClientRect().top - r.top);
+        var perStep = Math.max(40, (late - endTop) / 3);
         n = Math.min(mks.length - 1, 1 + Math.floor((late - r.top) / perStep));
       }
     }
