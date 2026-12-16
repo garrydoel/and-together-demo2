@@ -54,3 +54,14 @@ body.page-home.page-home .band .whw-item:focus-visible{outline:3px solid #FFFFFF
  body.page-home.page-home .band .whw-item svg{width:34px;height:34px}
  body.page-home.page-home .band .whw-item .t{font-size:21px;line-height:27px}
 }
+
+/* T-143: desktop only (min-width:1024px): photo hero 560px -> 613px, olive band tightened (same as Demo3 T-141). Tablet and mobile unchanged. */
+@media (min-width:1024px){
+ body.page-home.page-home .home-hero.hh2{height:613px}
+ body.page-home.page-home .band{padding:32px 0 36px}
+ body.page-home.page-home .band .whw-label{margin:0 0 14px}
+ body.page-home.page-home .band .whw-item{padding:18px 0}
+ body.page-home.page-home .band .gr-hq blockquote p{line-height:30px}
+ body.page-home.page-home .band .gr-hq blockquote p+p{margin-top:12px}
+ body.page-home.page-home .band .gr-hq figcaption{margin-top:14px}
+}
