@@ -65,3 +65,147 @@ body.page-home.page-home .band .whw-item:focus-visible{outline:3px solid #FFFFFF
  body.page-home.page-home .band .gr-hq blockquote p+p{margin-top:12px}
  body.page-home.page-home .band .gr-hq figcaption{margin-top:14px}
 }
+
+/* T-145 Option 1 (DEFAULT) - "Centred with a Rail". Desktop only (min-width:1024px); tablet and mobile unchanged.
+   Merged from previews/demo2-centred-rail/t145-centred-rail.css. Same specificity as the T-143 block above, so where it sets the
+   same property (hero height, band padding, whw-label margin, quote line-height ...) it wins by rule order.
+   Parchment #ECE9D6 band, Charcoal #1E1E1E text, small-text olive #5C5D2C, hairline rgba(30,30,30,.18); buttons terracotta #A05735 / #FFFFFF.
+   Hero + band fill the first screen: join at y=654 on a 1440x900 window. */
+@media (min-width:1024px){
+ body.page-home.page-home{--t145-terra:#A05735;--t145-band:#ECE9D6;--t145-ink:#1E1E1E;--t145-olive-sm:#5C5D2C;--t145-fold-band:246px}
+
+ /* header: wordmark left, nav + Book a call grouped right */
+ body.page-home.page-home .site-header--dark .hdr{height:74px;justify-content:flex-start;gap:0}
+ body.page-home.page-home .site-header--dark .logo img{width:104px;height:auto;position:relative;top:-2px}
+ body.page-home.page-home .site-header--dark .nav{margin-left:auto;margin-right:34px}
+ body.page-home.page-home .site-header--dark .nav-list{gap:27px}
+ body.page-home.page-home .site-header--dark .dd-btn svg{width:11px;height:11px}
+ body.page-home.page-home .site-header--dark .nav-list>li>a,body.page-home.page-home .site-header--dark .nav-list .dd-link,body.page-home.page-home .site-header--dark .dd-btn{font-size:13.5px;font-weight:500;color:#FFFFFF}
+ body.page-home.page-home .site-header--dark .dd-btn{padding:6px 0 6px 1px;margin-left:-4px}
+ body.page-home.page-home .site-header--dark .navcta{height:36px;padding:0 16px;font-size:14px;font-weight:600;background:var(--t145-terra);border:0;color:#FFFFFF;border-radius:4px}
+ body.page-home.page-home .site-header--dark .navcta:hover{background:#8E4C2C}
+
+ /* hero: photo + centred stack; hero+band together fill the first screen (hero ≈ 73%) */
+ body.page-home.page-home .home-hero.hh2{height:clamp(600px,calc(100svh - var(--t145-fold-band)),780px);min-height:0;background:#0c0c0a}
+ body.page-home.page-home .home-hero.hh2 .bg img{object-position:60% 45%}
+ body.page-home.page-home .home-hero.hh2 .bg::after{background:linear-gradient(180deg,rgba(10,9,6,.52) 0%,rgba(10,9,6,.46) 45%,rgba(10,9,6,.72) 100%)}
+ body.page-home.page-home .home-hero.hh2 .hh2-top{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:180px}
+ body.page-home.page-home .home-hero.hh2 .gr-top{margin:0 0 23px;justify-content:center}
+ body.page-home.page-home .home-hero.hh2 .hm-gr{gap:9px;padding:0 15px;height:32px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);font-size:13px;font-weight:600;line-height:1}
+ body.page-home.page-home .home-hero.hh2 .hm-gr .hm-gr-t{font-weight:600}
+ body.page-home.page-home .home-hero.hh2 .gr-stars{color:#C3C58A;gap:1.4px}
+ body.page-home.page-home .home-hero.hh2 .gr-stars svg{width:13px;height:13px}
+ body.page-home.page-home .hm-gr .hm-gr-t{text-decoration:none}
+ body.page-home.page-home .hm-gr .gr-ext{margin-left:-2px;width:12px;height:12px}
+ body.page-home.page-home .home-hero.hh2 h1{font-size:69px;line-height:71.25px;font-weight:400;letter-spacing:-.02em;max-width:760px;margin:0;color:#FFFFFF;text-wrap:balance}
+ body.page-home.page-home .home-hero.hh2 .sub{font-size:16px;line-height:24px;font-weight:600;max-width:none;margin-top:45px;color:#FFFFFF}
+ body.page-home.page-home .home-hero.hh2 .lead2{font-size:16px;line-height:24px;font-weight:400;max-width:none;margin-top:3px;color:#FFFFFF}
+ body.page-home.page-home .home-hero.hh2 .acts{justify-content:center;margin-top:27px;gap:12px 20px;flex-wrap:nowrap}
+ body.page-home.page-home .home-hero.hh2 .acts .btn-parch{height:46px;padding:0 23px;font-size:14px;font-weight:600;background:var(--t145-terra);color:#FFFFFF;border-radius:4px;gap:9px;letter-spacing:0}
+ body.page-home.page-home .home-hero.hh2 .acts .btn-parch:hover{background:#8E4C2C}
+ body.page-home.page-home .btn.hm-btn-out,body.page-home.page-home .btn.hm-btn-out:hover{font-size:14px;font-weight:500;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.6)}
+ body.page-home.page-home .home-hero.hh2 .acts .arrow{font-size:14px;font-weight:500;margin-left:0;text-underline-offset:4px}
+ body.page-home.page-home .home-hero.hh2 .acts .arrow::after{font-size:14px}
+
+ /* band: Parchment, thin vertical divider, compact rhythm */
+ body.page-home.page-home .band{background:var(--t145-band);color:var(--t145-ink);padding:25px 0 0;min-height:var(--t145-fold-band);box-sizing:border-box}
+ body.page-home.page-home .band-in{grid-template-columns:35.58% 1fr}
+ body.page-home.page-home .band-q{padding-right:40px;border-right:1px solid rgba(30,30,30,.18);padding-top:0}
+ body.page-home.page-home .band .gr-hq blockquote p{font-size:14px;line-height:20.5px;color:var(--t145-ink)}
+ body.page-home.page-home .band .gr-hq blockquote p+p{margin-top:8px}
+ body.page-home.page-home .band .gr-hq figcaption{margin-top:10px;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.02em;color:var(--t145-olive-sm)}
+ body.page-home.page-home .band .whw2{padding-left:61px}
+ body.page-home.page-home .band .whw-label{font-size:11px;line-height:16px;letter-spacing:.14em;color:var(--t145-olive-sm);margin:0 0 8px}
+ body.page-home.page-home .band .whw2 li{border-top:1px solid rgba(30,30,30,.16)}
+ body.page-home.page-home .band .whw2 li:first-child{border-top:0}
+ body.page-home.page-home .band .whw2 li:last-child{border-bottom:0}
+ body.page-home.page-home .band .whw-item{grid-template-columns:28px 1fr 20px;column-gap:14px;padding:12px 0 13px;color:var(--t145-ink)}
+ body.page-home.page-home .band .whw-item svg{width:24px;height:24px;margin-top:0;color:var(--t145-olive-sm)}
+ body.page-home.page-home .band .whw-item .t{font-size:18.3px;line-height:24px;letter-spacing:-.01em;color:var(--t145-ink)}
+ body.page-home.page-home .band .whw-item .d{font-size:12.7px;line-height:19px;margin-top:3px;color:#3B3B34}
+ body.page-home.page-home .band .whw-item .go{font-size:14px;line-height:24px;color:var(--t145-ink)}
+ body.page-home.page-home .band .whw-item:focus-visible{outline-color:var(--t145-olive-sm)}
+}
+
+/* T-145 Option 2 - "Type-Led". Applies ONLY when <body> has class hero-option-2 (set by the switch / ?hero=2 / #option-2, see home.html).
+   Merged from previews/demo2-centred-rail/t145-type-led.css with every selector prefixed body.hero-option-2 so it out-ranks Option 1.
+   Desktop only (min-width:1024px). The photo hero runs the full first screen, the rating row (.gr-top) is pinned to the rail between two
+   hairlines and the band is laid over the bottom of the photo (transparent). Crisp #FFFFFF text, stars/eyebrow/attribution #C3C58A,
+   hairlines rgba(255,255,255,.22); buttons terracotta #A05735 / #FFFFFF. */
+@media (min-width:1024px){
+ body.hero-option-2.page-home.page-home{--t145-terra:#A05735;--t145-gold:#C3C58A;--t145-band-h:207px;--t145-rail-h:55px;--t145-line:rgba(255,255,255,.22)}
+
+ /* header: identical to Option 1 (already applied by the Option 1 block above), so not repeated here */
+
+ /* photo hero = the whole first screen; dark vignette towards the bottom for the strip text */
+ body.hero-option-2.page-home.page-home .home-hero.hh2{height:clamp(640px,100svh,960px);min-height:0;background:#0c0c0a}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .bg img{object-position:60% 45%}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .bg::after{background:linear-gradient(180deg,rgba(10,9,6,.46) 0%,rgba(10,9,6,.40) 38%,rgba(10,9,6,.74) 70%,rgba(10,9,6,.90) 100%)}
+
+ /* resets: Option 1 properties that Option 2 does not set, back to their home.css / site.css values */
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .hh2-top{flex-direction:row;align-items:normal}
+ body.hero-option-2.page-home.page-home .band{min-height:0}
+
+ /* split hero: 3-line headline left, message + actions right */
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .hh2-top{display:grid;grid-template-columns:minmax(0,1fr) 426px;grid-template-rows:auto auto auto 1fr;align-content:start;padding-top:240px;height:100%;box-sizing:border-box;text-align:left}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 h1{grid-column:1;grid-row:1 / span 4;font-size:80px;line-height:80.5px;font-weight:400;letter-spacing:-.02em;max-width:600px;margin:0;color:#FFFFFF;text-wrap:wrap}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .sub{grid-column:2;grid-row:1;font-size:15px;line-height:24px;font-weight:600;max-width:none;margin:94px 0 0;color:#FFFFFF}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .lead2{grid-column:2;grid-row:2;font-size:15px;line-height:24px;font-weight:400;max-width:none;margin:2px 0 0;color:#FFFFFF}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .acts{grid-column:2;grid-row:3;margin-top:24px;gap:9px 20px;flex-wrap:wrap;justify-content:flex-start;align-items:center}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .acts .btn-parch{height:47px;padding:0 22px;font-size:14px;font-weight:600;background:var(--t145-terra);color:#FFFFFF;border-radius:4px;gap:9px;letter-spacing:0}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .acts .btn-parch:hover{background:#8E4C2C}
+ body.hero-option-2.page-home.page-home .btn.hm-btn-out,body.hero-option-2.page-home.page-home .btn.hm-btn-out:hover{font-size:13.5px;font-weight:500;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.6)}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .acts .arrow{font-size:13.5px;font-weight:500;margin-left:0;text-underline-offset:4px}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .acts .arrow::after{font-size:13.5px}
+
+ /* rail: rating row between two hairlines, pinned just above the band */
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .gr-top{position:absolute;left:0;right:0;bottom:var(--t145-band-h);height:var(--t145-rail-h);box-sizing:border-box;margin:0;display:flex;align-items:center;justify-content:flex-start;border-top:1px solid var(--t145-line);border-bottom:1px solid var(--t145-line)}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .hm-gr{gap:9px;padding:0;height:auto;border:0;background:none;border-radius:0;font-size:13px;font-weight:500;line-height:1;color:#FFFFFF}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .hm-gr .hm-gr-t{font-weight:500;text-decoration:none}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .gr-stars{color:var(--t145-gold);gap:2px}
+ body.hero-option-2.page-home.page-home .home-hero.hh2 .gr-stars svg{width:12px;height:12px}
+ body.hero-option-2.page-home.page-home .hm-gr .gr-ext{margin-left:-2px;width:11px;height:11px}
+
+ /* band over the photo: transparent, white text, divider, two side-by-side items */
+ body.hero-option-2.page-home.page-home .band{background:transparent;color:#FFFFFF;position:relative;z-index:2;height:var(--t145-band-h);margin-top:calc(-1 * var(--t145-band-h));box-sizing:border-box;padding:17px 0 0}
+ body.hero-option-2.page-home.page-home .band-in{grid-template-columns:39.33% 1fr}
+ body.hero-option-2.page-home.page-home .band-q{padding-right:44px;border-right:1px solid var(--t145-line);padding-top:0;height:168px}
+ body.hero-option-2.page-home.page-home .band .gr-hq blockquote p{font-size:13.6px;line-height:19.7px;color:#FFFFFF}
+ body.hero-option-2.page-home.page-home .band .gr-hq blockquote p+p{margin-top:8px}
+ body.hero-option-2.page-home.page-home .band .gr-hq figcaption{margin-top:12px;font-size:12px;line-height:18px;font-weight:600;letter-spacing:.02em;color:var(--t145-gold)}
+ body.hero-option-2.page-home.page-home .band .whw2{padding-left:61px}
+ body.hero-option-2.page-home.page-home .band .whw-label{font-size:11px;line-height:16px;letter-spacing:.14em;color:var(--t145-gold);margin:0 0 14px}
+ body.hero-option-2.page-home.page-home .band .whw2 ul{display:grid;grid-template-columns:1fr 1fr;column-gap:38px}
+ body.hero-option-2.page-home.page-home .band .whw2 li,body.hero-option-2.page-home.page-home .band .whw2 li:last-child{border:0}
+ body.hero-option-2.page-home.page-home .band .whw2 li.sep{display:none}
+ body.hero-option-2.page-home.page-home .band .whw-item{position:relative;grid-template-columns:24px minmax(0,238.5px);column-gap:14px;padding:0;color:#FFFFFF}
+ body.hero-option-2.page-home.page-home .band .whw-item svg{width:24px;height:24px;margin-top:0;color:var(--t145-gold)}
+ body.hero-option-2.page-home.page-home .band .whw-item .t{font-size:18px;line-height:23px;letter-spacing:-.01em;color:#FFFFFF}
+ body.hero-option-2.page-home.page-home .band .whw-item .d{font-size:12.5px;line-height:17.6px;margin-top:8px;color:#FFFFFF}
+ body.hero-option-2.page-home.page-home .band .whw-item .go{font-size:14px;line-height:23px;color:#FFFFFF;position:absolute;right:0;top:0}
+ body.hero-option-2.page-home.page-home .band .whw-item:focus-visible{outline-color:#FFFFFF}
+}
+/* narrower desktops / tablet-landscape (1024-1279): taller strip so the two items still fit */
+@media (min-width:1024px) and (max-width:1279px){
+ body.hero-option-2.page-home.page-home{--t145-band-h:268px}
+ body.hero-option-2.page-home.page-home .band-q{height:auto;min-height:168px}
+ body.hero-option-2.page-home.page-home .band .whw-item{grid-template-columns:24px minmax(0,1fr)}
+}
+
+/* T-145 switch: "Option 1 / Option 2" segmented control (markup + script at the top of the hero in home.html).
+   Absolutely positioned inside the hero: adds no layout height. Hidden below 1024px (both options are desktop-only designs) and
+   hidden until the script runs (the [hidden] attribute is removed by JS), so with no JS there is no dead control.
+   >=1280px: in the header row, centred in the free space between the logo and the nav. 1024-1279px: centred just below the header bar. */
+body.page-home.page-home .hero-switch{display:none}
+@media (min-width:1024px){
+ body.page-home.page-home .hero-switch:not([hidden]){position:absolute;z-index:2;top:86px;left:50%;transform:translateX(-50%);display:inline-flex;gap:2px;margin:0;padding:2px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(12,12,10,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+ body.page-home.page-home .hero-switch button{min-width:78px;height:28px;margin:0;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#FFFFFF;font-family:var(--sans);font-size:12.5px;font-weight:600;line-height:1;letter-spacing:.01em;cursor:pointer;white-space:nowrap}
+ body.page-home.page-home .hero-switch button:hover{background:rgba(255,255,255,.16)}
+ body.page-home.page-home .hero-switch button[aria-pressed="true"]{background:#FFFFFF;color:#1E1E1E;cursor:default}
+ body.page-home.page-home .hero-switch button:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+}
+/* >=1280px: header row (74px tall); left = centre of the gap between the logo's right edge and the nav's left edge.
+   Logo right = wrap left + 104px; nav left = wrap right - 602px (nav 463px + 34px gap + Book a call 105px; fixed px font sizes). */
+@media (min-width:1280px){
+ body.page-home.page-home .hero-switch:not([hidden]){z-index:21;top:21px;left:calc((100% - min(1200px,100% - 64px)) / 2 + (104px + min(1200px,100% - 64px) - 602px) / 2)}
+}
