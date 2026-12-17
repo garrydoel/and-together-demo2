@@ -138,7 +138,10 @@ body.page-home.page-home .band .whw-item:focus-visible{outline:3px solid #FFFFFF
  /* header: identical to Option 1 (already applied by the Option 1 block above), so not repeated here */
 
  /* photo hero = the whole first screen; dark vignette towards the bottom for the strip text */
- body.hero-option-2.page-home.page-home .home-hero.hh2{height:clamp(640px,100svh,960px);min-height:0;background:#0c0c0a}
+ /* T-145 D1: the headline sits at a fixed top (text y230-490, CTA row to y486) while the strip (.gr-top + band) is pinned to the hero bottom,
+    so the hero has a floor: 788px here keeps the top hairline 35px below the headline on short windows (1280x720, 1366x650, 1440x720).
+    1024-1279 (taller band) gets 848px below. Both stay under 900px, so 1440x900 and taller windows are unchanged. */
+ body.hero-option-2.page-home.page-home .home-hero.hh2{height:clamp(788px,100svh,960px);min-height:0;background:#0c0c0a}
  body.hero-option-2.page-home.page-home .home-hero.hh2 .bg img{object-position:60% 45%}
  body.hero-option-2.page-home.page-home .home-hero.hh2 .bg::after{background:linear-gradient(180deg,rgba(10,9,6,.46) 0%,rgba(10,9,6,.40) 38%,rgba(10,9,6,.74) 70%,rgba(10,9,6,.90) 100%)}
 
@@ -188,6 +191,7 @@ body.page-home.page-home .band .whw-item:focus-visible{outline:3px solid #FFFFFF
 /* narrower desktops / tablet-landscape (1024-1279): taller strip so the two items still fit */
 @media (min-width:1024px) and (max-width:1279px){
  body.hero-option-2.page-home.page-home{--t145-band-h:268px}
+ body.hero-option-2.page-home.page-home .home-hero.hh2{height:clamp(848px,100svh,960px)} /* T-145 D1: band is 268px here, so the floor is 60px higher */
  body.hero-option-2.page-home.page-home .band-q{height:auto;min-height:168px}
  body.hero-option-2.page-home.page-home .band .whw-item{grid-template-columns:24px minmax(0,1fr)}
 }
